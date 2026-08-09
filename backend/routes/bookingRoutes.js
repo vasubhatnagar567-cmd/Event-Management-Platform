@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { protect } from "../middleware/authMiddleware.js";
+import { createBooking, myBookings, getBooking, cancelBooking } from "../controllers/bookingController.js";
+const router = Router();
+router.use(protect);
+router.post("/", createBooking);
+router.get("/my-bookings", myBookings);
+router.get("/:id", getBooking);
+router.put("/:id/cancel", cancelBooking);
+export default router;

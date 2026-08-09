@@ -1,0 +1,14 @@
+import { Router } from "express";
+import { protect } from "../middleware/authMiddleware.js";
+import { authorize } from "../middleware/roleMiddleware.js";
+import { dashboard, users, changeRole, deleteUser, events, deleteEvent, bookings } from "../controllers/adminController.js";
+const router = Router();
+router.use(protect, authorize("admin"));
+router.get("/dashboard", dashboard);
+router.get("/users", users);
+router.put("/users/:id/role", changeRole);
+router.delete("/users/:id", deleteUser);
+router.get("/events", events);
+router.delete("/events/:id", deleteEvent);
+router.get("/bookings", bookings);
+export default router;
